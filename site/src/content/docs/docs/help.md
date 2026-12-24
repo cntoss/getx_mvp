@@ -42,3 +42,9 @@ No. Uninstalling the CLI changes nothing in your app.
 
 [Open an issue](https://github.com/cntoss/getx_mvp/issues) with the command
 you ran, its output and your `flutter --version`.
+
+## Who makes this
+
+getx_mvp is written and maintained by
+[Santosh Adhikari](https://santosh-adhikari.com.np). The source is on
+[GitHub](https://github.com/cntoss/getx_mvp) under the MIT license.

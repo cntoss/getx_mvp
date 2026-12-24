@@ -1,3 +1,8 @@
+## 0.1.1
+
+- Documentation is now at https://getx-mvp.santosh-adhikari.com.np.
+- Package page links to the documentation and the author.
+
 ## 0.1.0
 
 First release.

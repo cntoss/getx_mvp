@@ -9,6 +9,8 @@ getx_mvp create my_app
 cd my_app && flutter run
 ```
 
+**Documentation: [getx-mvp.santosh-adhikari.com.np](https://getx-mvp.santosh-adhikari.com.np)**
+
 That gives you an app that launches and works with no backend, no Firebase
 project and no accounts: login, signup and password reset, a home screen with
 tabs, a sample list with pagination, create, edit and delete, settings with a
@@ -80,6 +82,10 @@ The template is a real Flutter app in `template/`. Edit it, run
 `flutter analyze` and `flutter test` there, then `dart run tool/bundle.dart`
 to pack it into the CLI. `make feature` is derived from the `notes` feature
 in the template, so improving that feature improves every generated one.
+
+## Author
+
+[Santosh Adhikari](https://santosh-adhikari.com.np) ([@cntoss](https://github.com/cntoss))
 
 ## License
 

@@ -6,7 +6,7 @@ import 'commands/make_command.dart';
 import 'output.dart';
 
 /// Version printed by `getx_mvp --version`. Keep in step with pubspec.yaml.
-const String packageVersion = '0.1.0';
+const String packageVersion = '0.1.1';
 
 /// Entry point of the CLI. [run] returns the process exit code.
 class GetxMvpRunner extends CommandRunner<int> {

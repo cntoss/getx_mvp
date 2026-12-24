@@ -3,7 +3,9 @@ description: >-
   Generate a runnable GetX Flutter app in one command, then add features,
   flavors, Firebase services, deployment files and AI assistant guides as
   you need them.
-version: 0.1.0
+version: 0.1.1
+homepage: https://getx-mvp.santosh-adhikari.com.np
+documentation: https://getx-mvp.santosh-adhikari.com.np/docs/
 repository: https://github.com/cntoss/getx_mvp
 issue_tracker: https://github.com/cntoss/getx_mvp/issues
 topics:
