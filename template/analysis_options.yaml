@@ -1,0 +1,18 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+  errors:
+    # GetX 4 is built on package:flutter/material.dart, which Flutter 3.47+
+    # marks deprecated in favour of package:material_ui. The two are separate
+    # types and cannot be mixed, so this app stays on flutter/material.dart
+    # until GetX moves. Remove this line when it does.
+    deprecated_member_use: ignore
+
+linter:
+  rules:
+    always_use_package_imports: true
+    prefer_single_quotes: true
+    prefer_final_locals: true
+    unawaited_futures: true

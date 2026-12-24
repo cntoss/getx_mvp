@@ -1,0 +1,43 @@
+---
+title: getx_mvp
+description: Get a Flutter MVP running in one command, then add features, flavors, Firebase and deployment when you need them.
+template: splash
+hero:
+  tagline: A running Flutter app in one command. Features, flavors, Firebase and deployment when you need them, not before.
+  actions:
+    - text: Get started
+      link: /docs/
+      icon: right-arrow
+    - text: View on pub.dev
+      link: https://pub.dev/packages/getx_mvp
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+```bash
+dart pub global activate getx_mvp
+getx_mvp create my_app
+cd my_app && flutter run
+```
+
+<CardGrid>
+	<Card title="Runs with no accounts" icon="rocket">
+		Login, signup, a list with pagination, create, edit and delete, settings
+		and dark mode, all on fake data. No backend or Firebase project needed
+		to see it work.
+	</Card>
+	<Card title="Features that work when generated" icon="add-document">
+		`make feature orders` writes the screens, controller, repositories and
+		tests, and registers the routes.
+	</Card>
+	<Card title="Decide later" icon="setting">
+		Flavors, push notifications, crash reporting, analytics and deployment
+		files are each one `add` command, on day one or day thirty.
+	</Card>
+	<Card title="Yours to keep" icon="open-book">
+		The app does not depend on this package. It is plain Flutter and GetX
+		code in a structure you can read in ten minutes.
+	</Card>
+</CardGrid>

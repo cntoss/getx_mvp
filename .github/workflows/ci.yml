@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, to catch breakage from new Flutter and package releases.
+    - cron: "0 3 * * 1"
+
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed bin lib test tool
+      - run: dart analyze --fatal-infos
+      - run: dart run tool/bundle.dart --check
+      - run: dart test
+
+  template:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: template
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
+
+  generated-app:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: plain
+            options: ""
+          - name: everything
+            options: "--flavors dev,production --messaging --crashlytics --analytics --deploy fastlane"
+          - name: flavors-only
+            options: "--flavors staging,production --deploy script"
+          - name: one-service
+            options: "--crashlytics"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - name: Create (${{ matrix.name }})
+        run: dart run bin/getx_mvp.dart create ci_app --platforms android -o "$RUNNER_TEMP" ${{ matrix.options }}
+      - name: Add features
+        working-directory: ${{ runner.temp }}/ci_app
+        run: |
+          dart run "$GITHUB_WORKSPACE/bin/getx_mvp.dart" make feature orders
+          dart run "$GITHUB_WORKSPACE/bin/getx_mvp.dart" make feature manage_budgets --model budget_line
+      - name: Analyze
+        working-directory: ${{ runner.temp }}/ci_app
+        run: flutter analyze
+      - name: Test
+        working-directory: ${{ runner.temp }}/ci_app
+        run: flutter test

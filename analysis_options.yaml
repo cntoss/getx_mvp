@@ -1,0 +1,12 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  exclude:
+    - template/**
+    - site/**
+    - lib/src/template_bundle.g.dart
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    prefer_final_locals: true

@@ -1,0 +1,11 @@
+.dart_tool/
+build/
+pubspec.lock
+.DS_Store
+template/.dart_tool/
+template/build/
+template/pubspec.lock
+template/.flutter-plugins-dependencies
+site/node_modules/
+site/dist/
+site/.astro/
