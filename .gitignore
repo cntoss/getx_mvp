@@ -9,3 +9,6 @@ template/.flutter-plugins-dependencies
 site/node_modules/
 site/dist/
 site/.astro/
+
+# Packaged skill for upload
+skills/*.zip
